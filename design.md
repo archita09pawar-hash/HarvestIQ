@@ -81,26 +81,22 @@ A failed mandatory check stops the run with a clear, privacy-safe error message.
 - Which field represents sale receipt date.
 - Market-name/commodity mapping and the policy for missing same-day prices.
 
+
 ## Approval and Build Gate
 
 | Item | Status |
-
 |---|---|
-
 | Design document created | Done |
-
 | Design document added to repository | Done |
-
 | Sent to client for approval | Done |
-
-| Date sent | Pending |
-
+| Date sent | 24 December 2026 |
 | Client written approval | Pending |
-
 | Build beyond first data slice | Paused |
 
 **Client:** Sravani Koneru
 
 **Submission date:** 24 December 2026
 
-**Approval date:** [Date approval received]
+**Approval date:** Pending
+
+**Approval evidence:** Awaiting written client response.
