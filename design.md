@@ -4,9 +4,9 @@
 **Project:** Dry Chilli Trading Analytics  
 **Source:** LogicVeda BRD LV/DEL/BRD/2026-251, Version 1.0  
 **Document status:** Revised draft — changes requested by client; resubmission pending  
-**Version:** 0.4
-**Revision summary:** Incorporates client feedback on per-lot holding costs, final source-row disposition for this review, treatment of repeated transaction-number rows, variety 341, uncoded lots and Tallu benchmarking.  
-**Prepared by:** Archita Pawar
+**Version:** 0.5
+**Revision summary:** Records Sravani Koneru's written design approval and the conditions on the 70 set-aside rows and the development hold.  
+**Prepared by:** Archita Pawar 
 **Date prepared:** 26 December 2026
 
 > This revised document addresses the four points raised by the client. It is resubmitted for review and is not evidence of approval. Keep build work beyond the first data slice paused until written client approval or written authorization to proceed is received.
@@ -199,6 +199,32 @@ Record answers in the project decision log and update this document when require
 | D-015 | All ten rows in five repeated-TXN groups are set aside pending source-slip verification; neither conflicting row is selected | Applied for this review snapshot | Five conflict cases RT-01 to RT-05; restricted row-level exception register | 26 Dec 2026 |
 | D-016 | Tallu is benchmarked against Guntur minimum price | BRD-confirmed rule | BRD business rules, grade benchmark section | 26 Dec 2026 |
 | D-017 | No buyer-specific override is applied to Tallu sold to masala companies; the same Guntur minimum benchmark is used | Proposed interpretation of the Tallu rule; client confirmation requested | BRD states Tallu → minimum; no separate buyer override supplied | Pending |\n
+| D-018 | The 70 set-aside rows (53 duplicate copies, 7 test rows, 10 repeated-TXN conflict rows) remain set aside until source checks close; any change must be reported to Sravani in writing | Client-approved condition | Sravani Koneru's written approval | 26 Dec 2026 |
+## Client design approval and conditions
+
+**Approval status:** Design approved by Sravani Koneru, subject to the conditions below. This approval is for the design as described in the team's response; it is not authorization to proceed with development beyond the first data slice.
+
+### Approved business rules
+
+1. Rent, weight loss and interest must be included in every cold-storage lot cost comparison.
+2. Variety 341 must be compared with Guntur Byadgi where published for the relevant date; otherwise use Guntur Other.
+3. Lots without codes must be matched by storage name and variety, then allocated to the oldest eligible stock first (FIFO).
+4. Tallu must be compared against the Guntur minimum price.
+
+### Mandatory source-row hold and change control
+
+- The **70 set-aside rows remain set aside** until the relevant source checks are closed. This includes 53 exact duplicate copies, 7 test rows and all 10 rows in the five repeated-transaction-number conflict cases.
+- No set-aside row may be restored to processing, reclassified, or removed from the set-aside count without completing and documenting the source check.
+- **Any change to the 70-row set-aside count must be reported to Sravani in writing**, with the affected source file/row references, reason for the change, evidence reviewed, old count, new count and resulting used/set-aside reconciliation.
+- Until the source checks are closed, the source-level reconciliation remains **4,280 used + 70 set aside = 4,350 source rows**.
+
+### Development authorization
+
+Development beyond the first data slice remains **PAUSED**. The team's design approval is not permission to proceed. Work may move beyond the first slice only after Sravani provides separate written authorization to proceed. Record that authorization and its date before lifting the hold.
+
+**Approval evidence:** Sravani Koneru's written approval message in the LogicVeda Team Workspace.  
+**Approval received date:** 26 December 2026.
+
 ## Approval and build gate
 
 | Item | Status |
@@ -206,9 +232,9 @@ Record answers in the project decision log and update this document when require
 | Design document committed to the team repository | Pending |
 | Initial design sent to client | [Record actual date sent] |
 | Client feedback received | [Record actual date received] |
-| Revised design resubmitted to client | Pending |
-| Revised send date | Pending |
-| Client written approval / written OK to proceed | Pending |
+| Revised design resubmitted to client | [Record actual resubmission date] |
+| Revised send date | [Record actual resubmission date] |
+| Client design approval | Approved — 26 December 2026, subject to recorded conditions |\n| Separate written authorization to proceed beyond first data slice | Pending — development remains paused |
 | Build beyond the first data slice | **PAUSED until written approval or written OK is received** |
 
 **Client contact in the BRD:** Sravani Koneru, through the Team Workspace.
